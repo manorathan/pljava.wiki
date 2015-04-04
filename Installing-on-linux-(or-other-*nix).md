@@ -1,23 +1,15 @@
-In order to install PL/Java for use with a standard JVM on a Posix (Linux or other *nix) system, you must first make sure that a Java Runtime Enviromnet (JRE) of version 1.4.2 or later is installed on your machine. A Java Development Kid (JDK) is ok too of course, since it includes a JRE.   As of April 2010, JDK 1.6 is not yet supported for compiling, so ideally, use a late 1.5.0_ release like 1.5.0_21.    Client applications can use any Java, of course.   
+In order to install PL/Java for use with a standard JVM on a Posix (Linux or other *nix) system, you must first make sure that a Java Runtime Enviromnet (JRE) of version 1.7 or later is installed on your machine. A Java Development Kid (JDK) is ok too of course, since it includes a JRE.  
 
 References to JRE_HOME or &lt;jre_home&gt; below means the installation directory of your JRE. In case you have a JDK the JRE_HOME should be equal to $JDK_HOME/jre.
 
-> ##Using GCJ##
-> All pre-compiled binaries must run using a standard JVM but the PL/Java can also be compiled and linked using GNU GCJ.
->
-> Please note that all use of GCJ should be regarded as experimental. Due to limitations in the implementation of java.security in some versions of GCJ the PL/Java Trusted Language implementation is, in fact, not trusted. At present this applies regardless of GCJ version since the code is conditionally compiled.
->
-> None of the settings described here are needed when GCJ is used since the GCJ shared objects are found using the standard loader configuration and since the pljava.jar is compiled and linked with the binary.
->
-> See Compile from source for more info on how to compile a GCJ version.
+You can directly use the built gzip file if you are running postgres 9.4.1 on OpenSuse 13.2. It is present in the packaging directory. For other combinations, refer build instructions. 
 
-* Download PL/Java from the Download Page and unzip it in a directory of your choice.
+* Take the gzip file from packaging/Target and unzip it in a directory of your choice.
 * Edit the postgresql.conf file and add (or modify) the following settings (this example assume you used /usr/share/pljava as the installation directory)
 
 ```properties
 dynamic_library_path = '$libdir:/usr/share/pljava'
-custom_variable_classes = 'pljava'
-pljava.classpath = '/usr/share/pljava.jar'
+pljava.classpath = '/usr/share/pljava/pljava.jar'
 ```
 Please note that the dynamic_library_path setting is not needed if the pljava.dll is installed in the &lt;pgsql-home&gt;/lib directory since it will be searched by default.
 * Ensure that the JRE shared libraries can be found by the Postmaster backend. This can be done in different ways depending on platform. Here are two suggestions (the i386 directory will of course be named something suitable for your CPU architecture):
